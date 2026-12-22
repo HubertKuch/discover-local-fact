@@ -1,0 +1,17 @@
+# Plan: "Did you know…" backend
+
+**Goal:** a working backend with no modules. Adding a source later must not require changes in the rest of the code.
+
+Decisions and reasons are in [docs/adr](docs/adr/README.md). Source ideas are parked in [docs/module-notes.md](docs/module-notes.md).
+
+## Stages
+1. **Decisions.** ADRs, `AGENTS.md`, database benchmark. Done, accepted on 2026-12-22.
+2. **Skeleton.** Maven modules from ADR 0001, `fact` table migration, application startup. Done when the application starts with zero modules.
+3. **Writes.** `fact-store` with fact replacement. Done when tests show that a repeat changes nothing, an error breaks nothing, missing facts disappear, a fact without an `en` text is rejected, and the scheduled job deletes expired facts and leaves valid ones.
+4. **Reads.** `GET /facts?lat=..&lon=..`. Done when it returns local and global facts in the `Accept-Language` language, falls back to `en`, and answers 400 to bad coordinates.
+5. **Running modules.** Scheduling and the off switch. Done when one line disables a test-only module and its failure does not affect others.
+6. **End-to-end measurement.** Endpoint benchmark on 1M facts, target: p95 below 50 ms. The database query alone takes 23 ms today.
+
+## Assumptions
+- No accounts, no notifications. We do not store the user's location.
+- One instance, local at first.

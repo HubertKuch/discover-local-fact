@@ -1,0 +1,39 @@
+# AGENTS.md
+
+Backend for a "Did you know…" Android widget. It collects facts from different sources and returns those that match a place and time.
+
+**State:** decisions and a database benchmark exist, application code does not. We are not building data source modules yet.
+
+## Where things are
+- `docs/adr/`: architecture decisions. Read them before changing the structure, database or dependencies.
+- `PLAN.md`: stages.
+- `docs/module-notes.md`: ideas for sources. Do not implement them unless asked.
+- `bench/`: database benchmark.
+
+## Stack
+Quarkus 3.40 LTS, Java 25, Maven, PostgreSQL 18 + PostGIS, JDBC, Flyway. Containers run on `podman`.
+
+## Rules we do not break
+1. Modules and the API meet only in the database. `api` depends on no module.
+2. A module does not depend on another module.
+3. The `module` column is a label. Apart from writing and deleting, nothing depends on it: no `if module == ...`.
+4. One line switches a module off: `modules.<name>.enabled=false`.
+5. Large sources are streamed. No files on disk, never the whole source in memory.
+6. A failed import does not change the database.
+7. Every fact has an end of validity and is deleted within an hour after it.
+8. We do not store or log the user's location.
+
+## Language
+- Everything in the repository is in English: code, comments, docs, logs, commits.
+- User-facing texts live only in i18n files, in `en` and `pl`. Never hardcode them. See ADR 0007.
+
+## Code
+- The simplest solution that follows the rules. No abstractions or configuration "just in case".
+- Handwritten SQL, always parameterized. No ORM.
+- Add a dependency only when the JDK, Quarkus or Postgres is not enough.
+- Optimize after measuring, with numbers before and after.
+- Test the database against real PostGIS, not H2.
+- Changing a decision means a new ADR, not a quiet departure from the old one.
+
+## Commands
+- `./bench/run.sh`: database benchmark on 1M facts in a temporary container (pass another number as an argument). Needs the local image `postgis/postgis:18-3.6-alpine`.
