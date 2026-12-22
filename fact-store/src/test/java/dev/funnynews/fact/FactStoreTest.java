@@ -92,6 +92,15 @@ class FactStoreTest {
     }
 
     @Test
+    void removesStoredFactWhoseNewVersionHasExpired() throws SQLException {
+        store.replace("a", List.of(fact("1", "Old", null, NOW.plusSeconds(60))));
+
+        assertEquals(new ReplaceResult(0, 1), store.replace("a", List.of(fact("1", "New", null, NOW.minusSeconds(1)))));
+
+        assertEquals(List.of(), strings("SELECT external_id FROM fact"));
+    }
+
+    @Test
     void deletesExpiredFactsAcrossBatchesAndKeepsValidOnes() throws SQLException {
         execute("""
                 INSERT INTO fact (module, external_id, text, attribution, validity, score)

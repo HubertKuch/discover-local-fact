@@ -31,7 +31,8 @@ public class FactStore {
     private static final String DELETE_MISSING = """
             DELETE FROM fact f
             WHERE f.module = ?
-              AND NOT EXISTS (SELECT 1 FROM fact_staging s WHERE s.external_id = f.external_id)""";
+              AND NOT EXISTS (
+                SELECT 1 FROM fact_staging s WHERE s.external_id = f.external_id AND s.valid_to > now())""";
 
     private static final String UPSERT = """
             INSERT INTO fact (module, external_id, text, attribution, area, validity, score)
