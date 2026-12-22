@@ -4,5 +4,9 @@ target/
 .vscode/
 .env
 *.log
-build/
+
+# Android
 .gradle/
+build/
+local.properties
+*.apk

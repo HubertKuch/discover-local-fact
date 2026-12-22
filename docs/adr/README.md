@@ -10,3 +10,4 @@ Sections: Status, Problem, Decision, Alternatives, Consequences.
 - [0005](0005-streaming-import.md): streaming import, no files
 - [0006](0006-fact-lifecycle.md): replacing and deleting facts
 - [0007](0007-language-and-i18n.md): English project, translated texts
+- [0008](0008-android-widget.md): the Android widget

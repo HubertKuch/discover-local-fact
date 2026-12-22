@@ -16,6 +16,7 @@ Decisions and reasons are in [docs/adr](docs/adr/README.md). Source ideas are pa
 - **Planets module.** Which bright "star" is a planet and where to look, anywhere in the world. Done.
 - **Sky events module.** Eclipses visible from a place, and planets close to the Moon or to each other. Done.
 - **Sun module.** Countdowns to solstices, equinoxes and the closest and farthest point from the Sun. Over Poland also the length of the day, shadows, late sunrises and nights without full darkness. Done.
+8. **Widget.** Shows one fact at a time and changes it offline. Done when it works on the tablet with the network off.
 
 ## Assumptions
 - No accounts, no notifications. We do not store the user's location.

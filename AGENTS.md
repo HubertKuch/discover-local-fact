@@ -10,6 +10,7 @@ Backend for a "Did you know…" Android widget. It collects facts from different
 - `docs/module-notes.md`: ideas for sources. Do not implement them unless asked.
 - `bench/`: database benchmark.
 - `fact-store/`, `module-runner/`, `api/`, `app/`: the backend, described in ADR 0001.
+- `widget/`: the Android widget, a separate Gradle project. See ADR 0008.
 - `modules/<module>/`: data sources. `modules/moon/` is the example to follow.
 
 ## Adding a module
@@ -56,6 +57,11 @@ The application runs only in containers, never directly on the host.
 - `podman compose up -d --build`: build and start the database and the API at `http://127.0.0.1:8090/facts?lat=52.2&lon=21`.
 - `podman compose logs -f app`: logs. `podman compose down`: stop, data stays in the volume.
 
-Tests need Java 25 (`sdk env`) and start PostGIS on their own, in a container.
+Widget (needs the Android SDK, run in `widget/`):
+- `./gradlew testDebugUnitTest lintDebug assembleDebug`: tests, lint and APK.
+- `adb reverse tcp:8090 tcp:8090 && ./gradlew installDebug`: install on a tablet connected by USB. The tablet reaches the backend through the cable.
+- Over Wi-Fi: set `APP_BIND` in `.env`, then build with `-PapiUrl=http://<LAN address>:8090`.
+
+Backend tests need Java 25 (`sdk env`) and start PostGIS on their own, in a container.
 - `mvn -T 1C verify`: build and all tests.
 - `./bench/run.sh`: database and API benchmark on 1M facts in a temporary container, about 1.5 minutes. Build first. Pass another number as an argument (5M takes over 7 minutes). Needs the local image `postgis/postgis:18-3.6-alpine`.
