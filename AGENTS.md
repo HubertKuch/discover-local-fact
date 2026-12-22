@@ -43,6 +43,6 @@ Quarkus 3.40 LTS, Java 25, Maven, PostgreSQL 18 + PostGIS, JDBC, Flyway. Contain
 
 ## Commands
 Use Java 25 (`sdk env`). Tests and dev mode start PostGIS on their own, in a container.
-- `mvn verify`: build and all tests.
+- `mvn -T 1C verify`: build and all tests.
 - `mvn quarkus:dev -pl app -am`: run locally with live reload.
 - `./bench/run.sh`: database benchmark on 1M facts in a temporary container (pass another number as an argument). Needs the local image `postgis/postgis:18-3.6-alpine`.
