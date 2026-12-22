@@ -42,7 +42,11 @@ Quarkus 3.40 LTS, Java 25, Maven, PostgreSQL 18 + PostGIS, JDBC, Flyway. Contain
 - Versions follow SemVer. Releases are tagged `vX.Y.Z`.
 
 ## Commands
-Use Java 25 (`sdk env`). Tests and dev mode start PostGIS on their own, in a container.
+The application runs only in containers, never directly on the host.
+- `cp .env.example .env` and set the password: once, before the first start.
+- `podman compose up -d --build`: build and start the database and the API at `http://127.0.0.1:8090/facts?lat=52.2&lon=21`.
+- `podman compose logs -f app`: logs. `podman compose down`: stop, data stays in the volume.
+
+Tests need Java 25 (`sdk env`) and start PostGIS on their own, in a container.
 - `mvn -T 1C verify`: build and all tests.
-- `mvn quarkus:dev -pl app -am`: run locally with live reload.
 - `./bench/run.sh`: database and API benchmark on 1M facts in a temporary container, about 1.5 minutes. Build first. Pass another number as an argument (5M takes over 7 minutes). Needs the local image `postgis/postgis:18-3.6-alpine`.

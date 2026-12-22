@@ -14,4 +14,4 @@ Decisions and reasons are in [docs/adr](docs/adr/README.md). Source ideas are pa
 
 ## Assumptions
 - No accounts, no notifications. We do not store the user's location.
-- One instance, local at first.
+- One instance, in containers on the local computer at first.
