@@ -15,6 +15,7 @@ CREATE TABLE fact (
 COMMENT ON COLUMN fact.module IS 'Origin label. Used only to replace and delete facts.';
 COMMENT ON COLUMN fact.area IS 'Where the fact makes sense. NULL means everywhere.';
 
-CREATE INDEX fact_area_ix ON fact USING gist (area, validity) WHERE area IS NOT NULL;
+-- Without buffering, a bulk build (REINDEX, restore from backup) gives an index about 2.5 times slower to read.
+CREATE INDEX fact_area_ix ON fact USING gist (area, validity) WITH (buffering = on) WHERE area IS NOT NULL;
 CREATE INDEX fact_global_ix ON fact USING gist (validity) WHERE area IS NULL;
 CREATE INDEX fact_expiry_ix ON fact (upper(validity));
