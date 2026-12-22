@@ -22,7 +22,7 @@ services:
       QUARKUS_DATASOURCE_USERNAME: funnynews
       QUARKUS_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "127.0.0.1:${APP_PORT:-8090}:8080"
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8090}:8080"
     mem_limit: 512m
     depends_on:
       db:
