@@ -2,13 +2,14 @@
 
 Backend for a "Did you know…" Android widget. It collects facts from different sources and returns those that match a place and time.
 
-**State:** decisions and a database benchmark exist, application code does not. We are not building data source modules yet.
+**State:** the backend core is being built stage by stage (`PLAN.md`). We are not building data source modules yet.
 
 ## Where things are
 - `docs/adr/`: architecture decisions. Read them before changing the structure, database or dependencies.
 - `PLAN.md`: stages.
 - `docs/module-notes.md`: ideas for sources. Do not implement them unless asked.
 - `bench/`: database benchmark.
+- `fact-store/`, `module-runner/`, `api/`, `app/`: the backend, described in ADR 0001.
 
 ## Stack
 Quarkus 3.40 LTS, Java 25, Maven, PostgreSQL 18 + PostGIS, JDBC, Flyway. Containers run on `podman`.
@@ -35,5 +36,13 @@ Quarkus 3.40 LTS, Java 25, Maven, PostgreSQL 18 + PostGIS, JDBC, Flyway. Contain
 - Test the database against real PostGIS, not H2.
 - Changing a decision means a new ADR, not a quiet departure from the old one.
 
+## Git
+- Short-lived branches from `main`: `feature/...`, `fix/...`, `docs/...`. Tests pass before every merge.
+- One logical change per commit, messages like `feat: ...`, with the reason in the body.
+- Versions follow SemVer. Releases are tagged `vX.Y.Z`.
+
 ## Commands
+Use Java 25 (`sdk env`). Tests and dev mode start PostGIS on their own, in a container.
+- `mvn verify`: build and all tests.
+- `mvn quarkus:dev -pl app -am`: run locally with live reload.
 - `./bench/run.sh`: database benchmark on 1M facts in a temporary container (pass another number as an argument). Needs the local image `postgis/postgis:18-3.6-alpine`.
