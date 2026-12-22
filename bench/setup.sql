@@ -1,19 +1,6 @@
 -- Synthetic facts (:rows): half clustered around 20 cities, 1% with a 500 km range, plus 0.1% global.
-\timing on
 \set ON_ERROR_STOP on
-CREATE EXTENSION IF NOT EXISTS postgis;
 SELECT setseed(0.42);
-DROP TABLE IF EXISTS fact;
-CREATE TABLE fact (
-  id bigint GENERATED ALWAYS AS IDENTITY,
-  module text NOT NULL,
-  external_id text NOT NULL,
-  text jsonb NOT NULL,
-  attribution text NOT NULL,
-  area geometry(Polygon, 4326),
-  validity tstzrange NOT NULL,
-  score smallint NOT NULL
-);
 CREATE TEMP TABLE city AS
   SELECT g AS n, 14.5 + random() * 9 AS lon, 49.5 + random() * 4.8 AS lat FROM generate_series(2, 20) g
   UNION ALL SELECT 1, 21.01, 52.23;
@@ -33,9 +20,4 @@ JOIN city c ON c.n = 1 + (x.i / 2) % 20;
 INSERT INTO fact (module, external_id, text, attribution, area, validity, score)
 SELECT 'global', i::text, jsonb_build_object('en', 'Global fact ' || i, 'pl', 'Globalny fakt ' || i), 'Synthetic source', NULL, tstzrange(s, s + interval '1 day'), (random() * 100)::smallint
 FROM (SELECT i, now() + random() * interval '30 days' AS s FROM generate_series(1, :rows / 1000) i) x;
-ALTER TABLE fact ADD PRIMARY KEY (id);
-CREATE UNIQUE INDEX fact_source_uq ON fact (module, external_id);
-CREATE INDEX fact_expiry_ix ON fact (upper(validity));
-CREATE INDEX fact_global_ix ON fact USING gist (validity) WHERE area IS NULL;
-CREATE INDEX fact_area_ix ON fact USING gist (area, validity) WHERE area IS NOT NULL;
 VACUUM ANALYZE fact;

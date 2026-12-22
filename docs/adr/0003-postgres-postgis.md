@@ -46,3 +46,13 @@ The 5M runs were made before translations were added and were not repeated.
 - Modules should return only interesting facts. That is the cheapest optimization.
 - When p95 on real data goes above 50 ms: first cache results per 10 km cell and language (the location is rounded anyway), only then change the model.
 - To repeat: `./bench/run.sh` (1M) or `./bench/run.sh 5000000`.
+
+## Update, 2026-12-22: index build method
+The numbers above were taken on an index built in bulk after loading the data. On the same data, such an index reads about 2.5 times slower than one filled by inserts (593 vs 1431 queries/s at 1M). `buffering = on` fixes it (1410 queries/s) and stays in the index definition, so `REINDEX` keeps the speed. The migration uses it.
+
+Whole API over HTTP, packaged application, 8 parallel clients, after a warm-up:
+
+- 1M facts: p50 6 ms, **p95 9 ms**, 1337 requests/s
+- 5M facts: p50 26 ms, **p95 41 ms**, 297 requests/s
+
+The 50 ms target is therefore met at 5M as well, once the data is in the database cache. Right after loading 5M facts, with a cold cache, the query alone had p95 79 ms. The decision does not change.

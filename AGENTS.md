@@ -2,7 +2,7 @@
 
 Backend for a "Did you know…" Android widget. It collects facts from different sources and returns those that match a place and time.
 
-**State:** the backend core is being built stage by stage (`PLAN.md`). We are not building data source modules yet.
+**State:** the backend core works with zero modules. We are not building data source modules yet.
 
 ## Where things are
 - `docs/adr/`: architecture decisions. Read them before changing the structure, database or dependencies.
@@ -45,4 +45,4 @@ Quarkus 3.40 LTS, Java 25, Maven, PostgreSQL 18 + PostGIS, JDBC, Flyway. Contain
 Use Java 25 (`sdk env`). Tests and dev mode start PostGIS on their own, in a container.
 - `mvn -T 1C verify`: build and all tests.
 - `mvn quarkus:dev -pl app -am`: run locally with live reload.
-- `./bench/run.sh`: database benchmark on 1M facts in a temporary container (pass another number as an argument). Needs the local image `postgis/postgis:18-3.6-alpine`.
+- `./bench/run.sh`: database and API benchmark on 1M facts in a temporary container, about 1.5 minutes. Build first. Pass another number as an argument (5M takes over 7 minutes). Needs the local image `postgis/postgis:18-3.6-alpine`.

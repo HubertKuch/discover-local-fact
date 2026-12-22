@@ -10,7 +10,7 @@ Decisions and reasons are in [docs/adr](docs/adr/README.md). Source ideas are pa
 3. **Writes.** `fact-store` with fact replacement. Done: tests show that a repeat changes nothing, an error breaks nothing, missing facts disappear, a fact without an `en` text is rejected, and the scheduled job deletes expired facts and leaves valid ones.
 4. **Reads.** `GET /facts?lat=..&lon=..`. Done: it returns local and global facts in the `Accept-Language` language, falls back to `en`, and answers 400 to bad coordinates.
 5. **Running modules.** Scheduling and the off switch. Done: one line disables a test-only module and its failure does not affect others.
-6. **End-to-end measurement.** Endpoint benchmark on 1M facts, target: p95 below 50 ms. The database query alone takes 23 ms today.
+6. **End-to-end measurement.** Target: p95 below 50 ms on 1M facts. Done: 9 ms on 1M, 41 ms on 5M (ADR 0003).
 
 ## Assumptions
 - No accounts, no notifications. We do not store the user's location.
