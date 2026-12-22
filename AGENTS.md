@@ -38,6 +38,7 @@ Quarkus 3.40 LTS, Java 25, Maven, PostgreSQL 18 + PostGIS, JDBC, Flyway. Contain
 
 ## Git
 - Short-lived branches from `main`: `feature/...`, `fix/...`, `docs/...`. Tests pass before every merge.
+- Linear history, no merge commits: `git rebase main`, then `git merge --ff-only`.
 - One logical change per commit, messages like `feat: ...`, with the reason in the body.
 - Versions follow SemVer. Releases are tagged `vX.Y.Z`.
 
