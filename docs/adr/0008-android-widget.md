@@ -1,6 +1,6 @@
 # 0008. A plain Android widget that works offline
 
-**Status:** Proposed, 2026-12-22
+**Status:** Accepted, 2026-12-22
 
 ## Problem
 The widget shows one short text. It should change during the day without a network, use little battery and not track the user.
