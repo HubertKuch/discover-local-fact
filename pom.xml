@@ -10,6 +10,7 @@
     <module>fact-store</module>
     <module>module-runner</module>
     <module>api</module>
+    <module>modules/moon</module>
     <module>app</module>
   </modules>
 
@@ -42,6 +43,11 @@
       <dependency>
         <groupId>dev.funnynews</groupId>
         <artifactId>api</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dev.funnynews</groupId>
+        <artifactId>module-moon</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

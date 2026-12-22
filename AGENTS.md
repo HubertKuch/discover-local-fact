@@ -2,7 +2,7 @@
 
 Backend for a "Did you know…" Android widget. It collects facts from different sources and returns those that match a place and time.
 
-**State:** the backend core works with zero modules. We are not building data source modules yet.
+**State:** the backend core works with zero modules. Data source modules are added one at a time, only when asked.
 
 ## Where things are
 - `docs/adr/`: architecture decisions. Read them before changing the structure, database or dependencies.
@@ -10,6 +10,14 @@ Backend for a "Did you know…" Android widget. It collects facts from different
 - `docs/module-notes.md`: ideas for sources. Do not implement them unless asked.
 - `bench/`: database benchmark.
 - `fact-store/`, `module-runner/`, `api/`, `app/`: the backend, described in ADR 0001.
+- `modules/<module>/`: data sources. `modules/moon/` is the example to follow.
+
+## Adding a module
+1. Create `modules/<module>/` with the package `dev.funnynews.modules.<module>`, depending only on `module-runner`.
+2. Implement `FactModule` as an `@ApplicationScoped` bean.
+3. Put texts in `messages_en.properties` and `messages_pl.properties` next to the class and render them with `Messages`.
+4. Mind the time zone. A global fact (no area) never says "today", "tomorrow" or an hour. A local fact may, in the time zone of its area.
+5. Add the module to the root `pom.xml` and to `app/pom.xml`. Nothing else changes.
 
 ## Stack
 Quarkus 3.40 LTS, Java 25, Maven, PostgreSQL 18 + PostGIS, JDBC, Flyway. Containers run on `podman`.

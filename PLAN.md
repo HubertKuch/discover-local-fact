@@ -11,6 +11,7 @@ Decisions and reasons are in [docs/adr](docs/adr/README.md). Source ideas are pa
 4. **Reads.** `GET /facts?lat=..&lon=..`. Done: it returns local and global facts in the `Accept-Language` language, falls back to `en`, and answers 400 to bad coordinates.
 5. **Running modules.** Scheduling and the off switch. Done: one line disables a test-only module and its failure does not affect others.
 6. **End-to-end measurement.** Target: p95 below 50 ms on 1M facts. Done: 9 ms on 1M, 41 ms on 5M (ADR 0003).
+7. **First module: moon.** Announces full and new moons in `en` and `pl`. In review.
 
 ## Assumptions
 - No accounts, no notifications. We do not store the user's location.

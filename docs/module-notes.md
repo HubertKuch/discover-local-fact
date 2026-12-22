@@ -1,6 +1,6 @@
 # Module notes, for later
 
-We are not building modules now. These findings are kept so nobody has to check them twice (as of 2026-12-22).
+These modules do not exist yet. The findings are kept so nobody has to check them twice (as of 2026-12-22).
 
 ## Trains: timetable
 - Source: `mkuran.pl/gtfs/polish_trains.zip`, data from PKP PLK. 31 MB ZIP, 30 days ahead, 20k trips, 374k stop times.
@@ -16,5 +16,5 @@ We are not building modules now. These findings are kept so nobody has to check 
 - Write "half price" only when both prices are known.
 
 ## Other ideas
-- Moon, ISS, weather, aurora, earthquakes, meteor showers, anniversaries.
+- ISS, weather, aurora, earthquakes, meteor showers, anniversaries.
 - Free Open-Meteo: non-commercial use only, under 10,000 requests per day.
