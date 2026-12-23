@@ -81,7 +81,7 @@ class PlanetsModule implements FactModule {
                 facts.add(new Fact(
                         name + "-" + belt.south(),
                         messages.render(name, Map.of("when", moment.getKey(), "where", where(position))),
-                        "NASA JPL",
+                        "Astronomy Engine",
                         belt,
                         today,
                         today.plus(Duration.ofDays(2)),

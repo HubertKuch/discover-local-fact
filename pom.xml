@@ -23,6 +23,17 @@
     <quarkus.version>3.40.2.1</quarkus.version>
   </properties>
 
+  <!-- Only for Astronomy Engine, which is not in Maven Central. -->
+  <repositories>
+    <repository>
+      <id>jitpack</id>
+      <url>https://jitpack.io</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+
   <dependencyManagement>
     <dependencies>
       <dependency>
@@ -61,6 +72,11 @@
         <groupId>dev.funnynews</groupId>
         <artifactId>module-satellites</artifactId>
         <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.github.cosinekitty</groupId>
+        <artifactId>astronomy</artifactId>
+        <version>v2.1.19</version>
       </dependency>
       <dependency>
         <groupId>org.shredzone.commons</groupId>

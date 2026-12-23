@@ -25,7 +25,7 @@ class PlanetTest {
     void agreesWithSkyfield(Planet planet, Instant time, double latitude, double longitude, double altitude, double azimuth) {
         var position = planet.positionAt(time, latitude, longitude);
 
-        assertEquals(altitude, position.altitude(), 0.7);
-        assertEquals(azimuth, position.azimuth(), 1.5);
+        assertEquals(altitude, position.altitude(), 0.1);
+        assertEquals(azimuth, position.azimuth(), 0.1);
     }
 }

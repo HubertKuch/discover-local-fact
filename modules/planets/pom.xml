@@ -15,6 +15,10 @@
       <artifactId>module-runner</artifactId>
     </dependency>
     <dependency>
+      <groupId>io.github.cosinekitty</groupId>
+      <artifactId>astronomy</artifactId>
+    </dependency>
+    <dependency>
       <groupId>org.shredzone.commons</groupId>
       <artifactId>commons-suncalc</artifactId>
     </dependency>
