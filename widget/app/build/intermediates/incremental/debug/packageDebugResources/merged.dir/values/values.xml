@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_background">#FFFFFF</color>
+    <color name="widget_text">#1B1B1F</color>
+    <color name="widget_text_secondary">#5C5C66</color>
+    <string name="app_name">Did you know…</string>
+    <string name="main_about">Add the widget to your home screen and see facts about the sky and your area. Your location is rounded to about 10 km before it is saved or sent.</string>
+    <string name="main_add_widget">Add the widget</string>
+    <string name="main_use_location">Use my location</string>
+    <string name="status_location_off">Turn on location in the device settings and try again.</string>
+    <string name="status_no_permission">Without permission to use the location, the widget does not know which facts to show.</string>
+    <string name="status_no_place">Location is not set yet.</string>
+    <string name="status_not_found">Could not find your location. Try again in a moment.</string>
+    <string name="status_ready">Location is set. Facts will appear on the widget.</string>
+    <string name="status_searching">Looking for your location…</string>
+    <string name="widget_description">Facts that match your place and time</string>
+    <string name="widget_loading">Looking for something interesting…</string>
+    <string name="widget_no_facts">Nothing interesting right now. Check back later.</string>
+    <string name="widget_no_place">Tap to set your location</string>
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.Light"/>
+</resources>

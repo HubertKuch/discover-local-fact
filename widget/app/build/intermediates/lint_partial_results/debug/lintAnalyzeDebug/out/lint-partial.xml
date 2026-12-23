@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 9.5.3" type="partial_results">
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="dev.funnynews.widget.MainActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <entry
+            name="model"
+            string="color[widget_background(U),widget_text(U),widget_text_secondary(U)],drawable[ic_launcher(U),widget_background(U)],id[fact_root(U),fact_text(U),fact_attribution(U),status(U),use_location(U),add_widget(U)],layout[fact_widget(U),main(U)],string[app_name(U),widget_loading(U),main_about(U),main_use_location(U),main_add_widget(U),widget_description(U),widget_no_place(U),widget_no_facts(U),status_no_place(U),status_ready(U),status_searching(U),status_no_permission(U),status_location_off(U),status_not_found(U)],style[AppTheme(U)],xml[no_backup(U),fact_widget(U),debug_network_security(U)];4^0,b^4^e^1^2,c^f^10^11,1d^12^b;;;"/>
+    </map>
+
+</incidents>

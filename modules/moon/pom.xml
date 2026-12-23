@@ -17,7 +17,6 @@
     <dependency>
       <groupId>org.shredzone.commons</groupId>
       <artifactId>commons-suncalc</artifactId>
-      <version>3.11</version>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>

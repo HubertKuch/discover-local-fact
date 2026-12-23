@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "dev.funnynews.widget.app-mergeDebugResources-20:/values-uk/values-uk.xml",
+            "map": [
+                {
+                    "source": "/home/hubertkuch/.gradle/caches/9.9.3/transforms/e0759413b916e65971a473e371b2c948/transformed/core-1.20.0/res/values-uk/values-uk.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "166,266,368,469,570,675,780,893",
+                        "endColumns": "99,101,100,100,104,104,112,100",
+                        "endOffsets": "261,363,464,565,670,775,888,989"
+                    }
+                }
+            ]
+        }
+    ]
+}

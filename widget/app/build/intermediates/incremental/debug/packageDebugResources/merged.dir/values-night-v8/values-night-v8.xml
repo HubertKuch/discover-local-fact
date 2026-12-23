@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_background">#1F1F25</color>
+    <color name="widget_text">#F2F2F7</color>
+    <color name="widget_text_secondary">#B4B4BE</color>
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault"/>
+</resources>

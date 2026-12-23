@@ -1,0 +1,33 @@
+R_DEF: Internal format may change without notice
+local
+color widget_background
+color widget_text
+color widget_text_secondary
+drawable ic_launcher
+drawable widget_background
+id add_widget
+id fact_attribution
+id fact_root
+id fact_text
+id status
+id use_location
+layout fact_widget
+layout main
+string app_name
+string main_about
+string main_add_widget
+string main_use_location
+string status_location_off
+string status_no_permission
+string status_no_place
+string status_not_found
+string status_ready
+string status_searching
+string widget_description
+string widget_loading
+string widget_no_facts
+string widget_no_place
+style AppTheme
+xml debug_network_security
+xml fact_widget
+xml no_backup

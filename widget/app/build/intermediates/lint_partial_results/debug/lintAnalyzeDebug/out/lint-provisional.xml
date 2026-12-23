@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 9.5.3" type="conditional_incidents">
+
+    <incident
+        id="MissingPermission"
+        severity="error"
+        message="">
+        <fix-data missing="android.permission.ACCESS_FINE_LOCATION, android.permission.ACCESS_COARSE_LOCATION" message="Missing permissions required by LocationManagerCompat.getCurrentLocation: %1$s" lastApi="2147483647" operator="|"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/dev/funnynews/widget/MainActivity.kt"
+            line="71"
+            column="9"
+            startOffset="2796"
+            endLine="73"
+            endColumn="10"
+            endOffset="3019"/>
+        <map>
+            <entry
+                name="message"
+                string="Missing permissions required by LocationManagerCompat.getCurrentLocation: %1$s"/>
+            <entry
+                name="requirement"
+                string="|android.permission.ACCESS_COARSE_LOCATION,android.permission.ACCESS_FINE_LOCATION"/>
+        </map>
+    </incident>
+
+    <incident
+        id="MissingPermission"
+        severity="error"
+        message="">
+        <fix-data missing="android.permission.ACCESS_FINE_LOCATION, android.permission.ACCESS_COARSE_LOCATION" message="Missing permissions required by LocationManager.getLastKnownLocation: %1$s" lastApi="2147483647" operator="|"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/dev/funnynews/widget/MainActivity.kt"
+            line="72"
+            column="55"
+            startOffset="2970"
+            endLine="72"
+            endColumn="93"
+            endOffset="3008"/>
+        <map>
+            <entry
+                name="message"
+                string="Missing permissions required by LocationManager.getLastKnownLocation: %1$s"/>
+            <entry
+                name="requirement"
+                string="|android.permission.ACCESS_COARSE_LOCATION,android.permission.ACCESS_FINE_LOCATION"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="26-∞" requiresApi="31-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/xml/fact_widget.xml"
+            line="11"
+            column="5"
+            startOffset="471"
+            endLine="11"
+            endColumn="32"
+            endOffset="498"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `targetCellWidth` is only used in API level 31 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="26-∞"/>
+            <api-levels id="requiresApi"
+                value="31-∞"/>
+        </map>
+    </incident>
+
+    <incident
+        id="UnusedAttribute"
+        severity="warning"
+        message="">
+        <fix-data minSdk="26-∞" requiresApi="31-∞"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/xml/fact_widget.xml"
+            line="12"
+            column="5"
+            startOffset="503"
+            endLine="12"
+            endColumn="33"
+            endOffset="531"/>
+        <map>
+            <entry
+                name="message"
+                string="Attribute `targetCellHeight` is only used in API level 31 and higher (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="26-∞"/>
+            <api-levels id="requiresApi"
+                value="31-∞"/>
+        </map>
+    </incident>
+
+</incidents>

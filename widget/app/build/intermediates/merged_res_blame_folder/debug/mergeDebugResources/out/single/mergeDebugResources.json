@@ -1,0 +1,30 @@
+[
+    {
+        "merged": "/home/hubertkuch/.gradle/daemon/9.9.3/dev.funnynews.widget.app-debug-22:/layout_fact_widget.xml.flat",
+        "source": "/home/hubertkuch/.gradle/daemon/9.9.3/dev.funnynews.widget.app-main-24:/layout/fact_widget.xml"
+    },
+    {
+        "merged": "/home/hubertkuch/.gradle/daemon/9.9.3/dev.funnynews.widget.app-debug-22:/xml_debug_network_security.xml.flat",
+        "source": "/home/hubertkuch/.gradle/daemon/9.9.3/dev.funnynews.widget.app-debug-23:/xml/debug_network_security.xml"
+    },
+    {
+        "merged": "dev.funnynews.widget.app-debug-22:/xml_no_backup.xml.flat",
+        "source": "dev.funnynews.widget.app-main-24:/xml/no_backup.xml"
+    },
+    {
+        "merged": "/home/hubertkuch/.gradle/daemon/9.9.3/dev.funnynews.widget.app-debug-22:/layout_main.xml.flat",
+        "source": "/home/hubertkuch/.gradle/daemon/9.9.3/dev.funnynews.widget.app-main-24:/layout/main.xml"
+    },
+    {
+        "merged": "/home/hubertkuch/.gradle/daemon/9.9.3/dev.funnynews.widget.app-debug-22:/drawable_ic_launcher.xml.flat",
+        "source": "/home/hubertkuch/.gradle/daemon/9.9.3/dev.funnynews.widget.app-main-24:/drawable/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/hubertkuch/.gradle/daemon/9.9.3/dev.funnynews.widget.app-debug-22:/xml_fact_widget.xml.flat",
+        "source": "/home/hubertkuch/.gradle/daemon/9.9.3/dev.funnynews.widget.app-main-24:/xml/fact_widget.xml"
+    },
+    {
+        "merged": "/home/hubertkuch/.gradle/daemon/9.9.3/dev.funnynews.widget.app-debug-22:/drawable_widget_background.xml.flat",
+        "source": "/home/hubertkuch/.gradle/daemon/9.9.3/dev.funnynews.widget.app-main-24:/drawable/widget_background.xml"
+    }
+]

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Czy wiesz, że…</string>
+    <string name="main_about">Dodaj widżet do ekranu głównego i zobacz ciekawostki o niebie i Twojej okolicy. Lokalizacja jest zaokrąglana do ok. 10 km, zanim zostanie zapisana lub wysłana.</string>
+    <string name="main_add_widget">Dodaj widżet</string>
+    <string name="main_use_location">Użyj mojej lokalizacji</string>
+    <string name="status_location_off">Włącz lokalizację w ustawieniach urządzenia i spróbuj ponownie.</string>
+    <string name="status_no_permission">Bez zgody na lokalizację widżet nie wie, jakie ciekawostki pokazać.</string>
+    <string name="status_no_place">Lokalizacja nie jest jeszcze ustawiona.</string>
+    <string name="status_not_found">Nie udało się ustalić lokalizacji. Spróbuj za chwilę.</string>
+    <string name="status_ready">Lokalizacja ustawiona. Ciekawostki pojawią się na widżecie.</string>
+    <string name="status_searching">Szukam Twojej lokalizacji…</string>
+    <string name="widget_description">Ciekawostki na Twoje miejsce i czas</string>
+    <string name="widget_loading">Szukam czegoś ciekawego…</string>
+    <string name="widget_no_facts">Teraz nic ciekawego. Zajrzyj później.</string>
+    <string name="widget_no_place">Dotknij, aby ustawić lokalizację</string>
+</resources>

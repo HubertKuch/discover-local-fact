@@ -11,6 +11,7 @@
     <module>module-runner</module>
     <module>api</module>
     <module>modules/moon</module>
+    <module>modules/satellites</module>
     <module>app</module>
   </modules>
 
@@ -49,6 +50,16 @@
         <groupId>dev.funnynews</groupId>
         <artifactId>module-moon</artifactId>
         <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dev.funnynews</groupId>
+        <artifactId>module-satellites</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.shredzone.commons</groupId>
+        <artifactId>commons-suncalc</artifactId>
+        <version>3.11</version>
       </dependency>
       <dependency>
         <groupId>com.ibm.icu</groupId>

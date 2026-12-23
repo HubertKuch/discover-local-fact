@@ -26,6 +26,10 @@
       <artifactId>module-moon</artifactId>
     </dependency>
     <dependency>
+      <groupId>dev.funnynews</groupId>
+      <artifactId>module-satellites</artifactId>
+    </dependency>
+    <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-junit</artifactId>
       <scope>test</scope>
