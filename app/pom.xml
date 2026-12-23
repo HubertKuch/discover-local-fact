@@ -27,6 +27,10 @@
     </dependency>
     <dependency>
       <groupId>dev.funnynews</groupId>
+      <artifactId>module-planets</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>dev.funnynews</groupId>
       <artifactId>module-satellites</artifactId>
     </dependency>
     <dependency>

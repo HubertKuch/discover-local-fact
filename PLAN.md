@@ -12,6 +12,8 @@ Decisions and reasons are in [docs/adr](docs/adr/README.md). Source ideas are pa
 5. **Running modules.** Scheduling and the off switch. Done: one line disables a test-only module and its failure does not affect others.
 6. **End-to-end measurement.** Target: p95 below 50 ms on 1M facts. Done: 9 ms on 1M, 41 ms on 5M (ADR 0003).
 7. **First module: moon.** Announces full and new moons in `en` and `pl`. Done.
+- **Satellites module.** Visible passes of the ISS and Zenit rocket bodies over Poland. Done.
+- **Planets module.** Which bright "star" is a planet and where to look, anywhere in the world. Done.
 
 ## Assumptions
 - No accounts, no notifications. We do not store the user's location.

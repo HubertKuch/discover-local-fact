@@ -11,6 +11,7 @@
     <module>module-runner</module>
     <module>api</module>
     <module>modules/moon</module>
+    <module>modules/planets</module>
     <module>modules/satellites</module>
     <module>app</module>
   </modules>
@@ -49,6 +50,11 @@
       <dependency>
         <groupId>dev.funnynews</groupId>
         <artifactId>module-moon</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dev.funnynews</groupId>
+        <artifactId>module-planets</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

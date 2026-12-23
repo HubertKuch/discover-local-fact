@@ -16,5 +16,5 @@ These modules do not exist yet. The findings are kept so nobody has to check the
 - Write "half price" only when both prices are known.
 
 ## Other ideas
-- ISS, weather, aurora, earthquakes, meteor showers, anniversaries.
+- Cloud forecast for ISS passes, weather, aurora, earthquakes, meteor showers, anniversaries.
 - Free Open-Meteo: non-commercial use only, under 10,000 requests per day.
