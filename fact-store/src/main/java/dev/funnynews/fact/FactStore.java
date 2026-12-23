@@ -24,7 +24,7 @@ public class FactStore {
     private static final String CREATE_STAGING = """
             CREATE TEMP TABLE fact_staging (
               external_id text PRIMARY KEY, text jsonb, attribution text,
-              latitude float8, longitude float8, radius float8,
+              shape geometry(Geometry, 4326), radius float8,
               valid_from timestamptz, valid_to timestamptz, score smallint
             ) ON COMMIT DROP""";
 
@@ -37,7 +37,8 @@ public class FactStore {
     private static final String UPSERT = """
             INSERT INTO fact (module, external_id, text, attribution, area, validity, score)
             SELECT ?, external_id, text, attribution,
-                   ST_Buffer(ST_SetSRID(ST_MakePoint(longitude, latitude), 4326)::geography, radius, 'quad_segs=4')::geometry,
+                   CASE WHEN radius IS NULL THEN shape
+                        ELSE ST_Buffer(shape::geography, radius, 'quad_segs=4')::geometry END,
                    tstzrange(valid_from, valid_to), score
             FROM fact_staging
             WHERE valid_to > now()
@@ -123,14 +124,21 @@ public class FactStore {
                 var area = fact.area();
                 writeRow(writer,
                         fact.externalId(), json.writeValueAsString(fact.text()), fact.attribution(),
-                        area == null ? null : area.latitude(),
-                        area == null ? null : area.longitude(),
-                        area == null ? null : area.radiusMeters(),
+                        area == null ? null : "SRID=4326;" + shape(area),
+                        area instanceof Area.Circle circle ? circle.radiusMeters() : null,
                         fact.validFrom(), fact.validTo(), fact.score());
             }
         } catch (IOException e) {
             throw new SQLException("Could not copy facts", e);
         }
+    }
+
+    private static String shape(Area area) {
+        return switch (area) {
+            case Area.Circle c -> "POINT(" + c.longitude() + " " + c.latitude() + ")";
+            case Area.Box b -> "POLYGON((%1$s %2$s, %3$s %2$s, %3$s %4$s, %1$s %4$s, %1$s %2$s))"
+                    .formatted(b.west(), b.south(), b.east(), b.north());
+        };
     }
 
     /** Every value is quoted, so an unquoted empty field can only mean NULL. */

@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 class FactStoreTest {
 
     private static final Instant NOW = Instant.now().truncatedTo(ChronoUnit.MICROS);
-    private static final Area WARSAW = new Area(52.23, 21.01, 15_000);
+    private static final Area WARSAW = new Area.Circle(52.23, 21.01, 15_000);
 
     @Inject
     FactStore store;
@@ -46,6 +46,17 @@ class FactStoreTest {
         assertEquals(List.of("global"), strings("SELECT external_id FROM fact WHERE area IS NULL"));
         assertEquals(List.of("0"), strings("""
                 SELECT count(*) FROM fact WHERE ST_Covers(area, ST_SetSRID(ST_MakePoint(19.94, 50.06), 4326))"""));
+    }
+
+    @Test
+    void placeInsideGridBelongsToOneCell() throws SQLException {
+        store.replace("a", List.of(
+                fact("west", "Text", new Area.Box(51.95, 20.35, 52.45, 21.05), NOW.plusSeconds(60)),
+                fact("east", "Text", new Area.Box(51.95, 21.05, 52.45, 21.75), NOW.plusSeconds(60))));
+
+        assertEquals(List.of("west"), strings("""
+                SELECT external_id FROM fact
+                WHERE ST_Covers(area, ST_SetSRID(ST_MakePoint(21.0, 52.2), 4326))"""));
     }
 
     @Test

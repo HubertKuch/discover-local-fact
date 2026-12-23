@@ -31,7 +31,13 @@ class FactTest {
     @ParameterizedTest
     @CsvSource({"91,0,1", "0,181,1", "NaN,0,1", "0,0,0", "0,0,NaN", "0,0,1000001"})
     void rejectsInvalidArea(double latitude, double longitude, double radius) {
-        assertThrows(IllegalArgumentException.class, () -> new Area(latitude, longitude, radius));
+        assertThrows(IllegalArgumentException.class, () -> new Area.Circle(latitude, longitude, radius));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"52,21,52,22", "52,21,53,21", "-91,0,0,1", "0,0,1,181", "NaN,0,1,1"})
+    void rejectsInvalidBox(double south, double west, double north, double east) {
+        assertThrows(IllegalArgumentException.class, () -> new Area.Box(south, west, north, east));
     }
 
     private static Fact fact(Map<String, String> text, Instant validTo, int score) {

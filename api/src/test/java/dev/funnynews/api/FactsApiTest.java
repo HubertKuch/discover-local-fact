@@ -27,8 +27,8 @@ import org.junit.jupiter.params.provider.ValueSource;
 @QuarkusTest
 class FactsApiTest {
 
-    private static final Area WARSAW = new Area(52.23, 21.01, 15_000);
-    private static final Area KRAKOW = new Area(50.06, 19.94, 15_000);
+    private static final Area WARSAW = new Area.Circle(52.23, 21.01, 15_000);
+    private static final Area KRAKOW = new Area.Circle(50.06, 19.94, 15_000);
     private static final Instant NOW = Instant.now();
 
     @Inject
