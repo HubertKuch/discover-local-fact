@@ -34,6 +34,10 @@
       <artifactId>module-satellites</artifactId>
     </dependency>
     <dependency>
+      <groupId>dev.funnynews</groupId>
+      <artifactId>module-sky-events</artifactId>
+    </dependency>
+    <dependency>
       <groupId>io.quarkus</groupId>
       <artifactId>quarkus-junit</artifactId>
       <scope>test</scope>

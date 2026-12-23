@@ -13,6 +13,7 @@
     <module>modules/moon</module>
     <module>modules/planets</module>
     <module>modules/satellites</module>
+    <module>modules/sky-events</module>
     <module>app</module>
   </modules>
 
@@ -71,6 +72,11 @@
       <dependency>
         <groupId>dev.funnynews</groupId>
         <artifactId>module-satellites</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>dev.funnynews</groupId>
+        <artifactId>module-sky-events</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

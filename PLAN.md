@@ -14,6 +14,7 @@ Decisions and reasons are in [docs/adr](docs/adr/README.md). Source ideas are pa
 7. **First module: moon.** Announces full and new moons in `en` and `pl`. Done.
 - **Satellites module.** Visible passes of the ISS and Zenit rocket bodies over Poland. Done.
 - **Planets module.** Which bright "star" is a planet and where to look, anywhere in the world. Done.
+- **Sky events module.** Eclipses visible from a place, and planets close to the Moon or to each other. Done.
 
 ## Assumptions
 - No accounts, no notifications. We do not store the user's location.
