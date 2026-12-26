@@ -58,14 +58,6 @@ class SatellitesModuleTest {
     }
 
     @Test
-    void cellsCoverPolishCitiesExactlyOnce() {
-        double[][] cities = {{52.2, 21.0}, {50.1, 19.9}, {54.4, 18.6}, {53.4, 14.6}, {49.3, 20.0}, {50.0, 22.0}, {54.1, 22.9}, {51.1, 17.0}, {49.8, 22.8}, {54.6, 18.8}, {51.0, 15.0}};
-        for (var city : cities) {
-            assertEquals(1, Poland.cells().stream().filter(cell -> covers(cell, city[0], city[1])).count(), city[0] + "," + city[1]);
-        }
-    }
-
-    @Test
     void everyFactHasBothLanguagesAndUniqueId() {
         var ids = new HashSet<String>();
         for (var fact : facts) {

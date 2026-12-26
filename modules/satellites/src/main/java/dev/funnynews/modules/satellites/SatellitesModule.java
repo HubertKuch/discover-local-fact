@@ -5,6 +5,7 @@ import dev.funnynews.fact.Fact;
 import dev.funnynews.module.Compass;
 import dev.funnynews.module.FactModule;
 import dev.funnynews.module.Messages;
+import dev.funnynews.module.Poland;
 import dev.funnynews.modules.satellites.Orbits.Kind;
 import dev.funnynews.modules.satellites.Orbits.Satellite;
 import jakarta.enterprise.context.ApplicationScoped;
