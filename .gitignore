@@ -6,3 +6,5 @@ target/
 *.log
 build/
 widget/app/build/
+widget/build/
+widget/.gradle/
