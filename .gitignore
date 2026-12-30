@@ -4,3 +4,5 @@ target/
 .vscode/
 .env
 *.log
+build/
+widget/app/build/
