@@ -5,6 +5,4 @@ target/
 .env
 *.log
 build/
-widget/app/build/
-widget/build/
-widget/.gradle/
+.gradle/
