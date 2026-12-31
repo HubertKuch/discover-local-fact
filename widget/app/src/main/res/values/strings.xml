@@ -14,4 +14,9 @@
     <string name="status_no_permission">Without permission to use the location, the widget does not know which facts to show.</string>
     <string name="status_location_off">Turn on location in the device settings and try again.</string>
     <string name="status_not_found">Could not find your location. Try again in a moment.</string>
+    <string name="main_api_url">Server address</string>
+    <string name="main_save_api_url">Save address</string>
+    <string name="api_url_saved">Address saved. Downloading facts from this server.</string>
+    <string name="api_url_invalid">Enter a full address, starting with http:// or https://</string>
+    <string name="api_url_invalid_https">Enter a full address, starting with https://</string>
 </resources>

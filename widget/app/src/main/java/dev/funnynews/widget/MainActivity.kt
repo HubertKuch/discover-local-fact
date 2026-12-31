@@ -10,17 +10,21 @@ import android.location.LocationManager
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
+import android.security.NetworkSecurityPolicy
 import android.view.View
 import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
 
-/** Sets the place and adds the widget. The location is read only while this screen is open. */
+/** Sets the place and the API address, and adds the widget. The location is read only while this screen is open. */
 class MainActivity : Activity() {
 
     private val storage by lazy { Storage(this) }
     private val status by lazy { findViewById<TextView>(R.id.status) }
+    private val apiUrl by lazy { findViewById<EditText>(R.id.api_url) }
     private var search: CancellationSignal? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,6 +32,10 @@ class MainActivity : Activity() {
         setContentView(R.layout.main)
         status.setText(if (storage.place == null) R.string.status_no_place else R.string.status_ready)
         findViewById<Button>(R.id.use_location).setOnClickListener { useLocation() }
+
+        apiUrl.hint = BuildConfig.API_URL
+        apiUrl.setText(storage.apiUrl)
+        findViewById<Button>(R.id.save_api_url).setOnClickListener { saveApiUrl() }
 
         val widgets = getSystemService(AppWidgetManager::class.java)
         val addWidget = findViewById<Button>(R.id.add_widget)
@@ -71,6 +79,22 @@ class MainActivity : Activity() {
         LocationManagerCompat.getCurrentLocation(manager, provider, current, ContextCompat.getMainExecutor(this)) { location ->
             if (!current.isCanceled) save(location ?: manager.getLastKnownLocation(provider))
         }
+    }
+
+    /** An empty field brings back the address from the build. */
+    private fun saveApiUrl() {
+        val httpAllowed = NetworkSecurityPolicy.getInstance().isCleartextTrafficPermitted
+        val url = parseApiUrl(apiUrl.text.toString().ifBlank { BuildConfig.API_URL }, httpAllowed)
+        if (url == null) {
+            apiUrl.error = getString(if (httpAllowed) R.string.api_url_invalid else R.string.api_url_invalid_https)
+            return
+        }
+        storage.apiUrl = url
+        apiUrl.error = null
+        apiUrl.setText(url)
+        Toast.makeText(this, R.string.api_url_saved, Toast.LENGTH_SHORT).show()
+        FactWidget.redraw(this)
+        RefreshWorker.runNow(this)
     }
 
     private fun save(location: Location?) {

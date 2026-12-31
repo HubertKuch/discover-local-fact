@@ -24,7 +24,7 @@ class RefreshWorker(context: Context, parameters: WorkerParameters) : Worker(con
         val storage = Storage(applicationContext)
         val place = storage.place ?: return Result.success()
         return try {
-            storage.saveResponse(download(place))
+            storage.saveResponse(download(storage.apiUrl, place))
             FactWidget.redraw(applicationContext)
             Result.success()
         } catch (e: IOException) {
@@ -37,8 +37,8 @@ class RefreshWorker(context: Context, parameters: WorkerParameters) : Worker(con
         }
     }
 
-    private fun download(place: Place): String {
-        val url = URL("${BuildConfig.API_URL}/facts?lat=${place.latitude}&lon=${place.longitude}")
+    private fun download(apiUrl: String, place: Place): String {
+        val url = URL("$apiUrl/facts?lat=${place.latitude}&lon=${place.longitude}")
         val connection = url.openConnection() as HttpURLConnection
         try {
             connection.connectTimeout = TIMEOUT_MILLIS

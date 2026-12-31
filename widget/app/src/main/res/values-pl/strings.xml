@@ -14,4 +14,9 @@
     <string name="status_no_permission">Bez zgody na lokalizację widżet nie wie, jakie ciekawostki pokazać.</string>
     <string name="status_location_off">Włącz lokalizację w ustawieniach urządzenia i spróbuj ponownie.</string>
     <string name="status_not_found">Nie udało się ustalić lokalizacji. Spróbuj za chwilę.</string>
+    <string name="main_api_url">Adres serwera</string>
+    <string name="main_save_api_url">Zapisz adres</string>
+    <string name="api_url_saved">Adres zapisany. Pobieram ciekawostki z tego serwera.</string>
+    <string name="api_url_invalid">Podaj pełny adres, zaczynający się od http:// lub https://</string>
+    <string name="api_url_invalid_https">Podaj pełny adres, zaczynający się od https://</string>
 </resources>

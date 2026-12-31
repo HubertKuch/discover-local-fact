@@ -60,7 +60,7 @@ The application runs only in containers, never directly on the host.
 Widget (needs the Android SDK, run in `widget/`):
 - `./gradlew testDebugUnitTest lintDebug assembleDebug`: tests, lint and APK.
 - `adb reverse tcp:8090 tcp:8090 && ./gradlew installDebug`: install on a tablet connected by USB. The tablet reaches the backend through the cable.
-- Over Wi-Fi: set `APP_BIND` in `.env`, then build with `-PapiUrl=http://<LAN address>:8090`.
+- Over Wi-Fi: set `APP_BIND` in `.env`, then enter `http://<LAN address>:8090` in the application, or build with `-PapiUrl=...` to change the default.
 
 Backend tests need Java 25 (`sdk env`) and start PostGIS on their own, in a container.
 - `mvn -T 1C verify`: build and all tests.
